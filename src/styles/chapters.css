@@ -53,6 +53,67 @@
   gap: clamp(0.75rem, 2vh, 1.5rem);
 }
 
+/* ----- chuva de grãos: espalham, caem e viram formas de servir ----- */
+
+.hero-fall {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* o conteúdo do hero fica acima da camada de grãos */
+.ch-hero .scene > :not(.hero-fall) {
+  position: relative;
+  z-index: 1;
+}
+
+.fitem {
+  position: absolute;
+  left: var(--ox);
+  top: var(--oy);
+  width: var(--sz, 32px);
+  height: auto;
+  /* progresso individual: cada grão parte com um atraso --d */
+  --fp: clamp(0, (var(--p) - var(--d, 0)) / 0.6, 1);
+  /* janela do morph grão → objeto, no meio da queda */
+  --morph: clamp(0, (var(--fp) - 0.4) / 0.28, 1);
+  /* dispersão lateral linear + queda com aceleração quadrática + giro */
+  transform: translate(
+      calc(var(--sx, 0vw) * var(--fp)),
+      calc(var(--fp) * var(--fp) * var(--fall, 56svh))
+    )
+    rotate(calc(var(--fp) * var(--rot, 220deg)));
+  /* ao "pousar", o objeto se dissolve e o hero termina limpo */
+  opacity: calc(1 - clamp(0, (var(--fp) - 0.88) / 0.12, 1));
+  animation: fitem-in 0.9s var(--ease-out) both;
+  animation-delay: calc(1.15s + var(--i, 0) * 0.07s);
+}
+
+@keyframes fitem-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.fitem .as-bean,
+.fitem .as-serve {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fitem .as-bean {
+  opacity: calc(1 - var(--morph));
+  transform: scale(calc(1 - var(--morph) * 0.4));
+}
+
+/* o objeto nasce pequeno e contra-rotaciona para pousar em pé */
+.fitem .as-serve {
+  --serve-ink: var(--pergaminho);
+  opacity: var(--morph);
+  transform: rotate(calc(var(--fp) * var(--rot, 220deg) * -1))
+    scale(calc(0.45 + var(--morph) * 0.85));
+}
+
 .hero__title {
   font-size: var(--text-hero);
   font-weight: 620;
@@ -747,6 +808,11 @@
   }
 
   .metodos__hint {
+    display: none;
+  }
+
+  /* menos grãos em telas estreitas */
+  .fitem:nth-child(n + 7) {
     display: none;
   }
 }
