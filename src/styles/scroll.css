@@ -1,0 +1,193 @@
+/* ============================================================
+   MOTION — drivers de scroll e loops decorativos
+   Caminho 1 (CSS puro): scroll-driven animations interpolam --p.
+   Caminho 2 (fallback): main.js escreve --p via IO + rAF e a
+   página marca <html class="no-sda">.
+   ============================================================ */
+
+@supports (animation-timeline: view()) {
+  /* Cada cena recebe seu progresso: --p anima de 0 a 1 enquanto
+     a seção alta "contém" a viewport (exatamente o trecho sticky) */
+  [data-scene] {
+    animation: drive-p linear both;
+    animation-timeline: view();
+    animation-range: contain;
+  }
+
+  /* Barra de leitura: progresso do documento inteiro */
+  html {
+    animation: page-p linear both;
+    animation-timeline: scroll(root);
+    timeline-scope: --torra-tl;
+  }
+
+  /* O capítulo da torra publica sua timeline para o body
+     escurecer o fundo da página inteira em sincronia */
+  .ch-torra {
+    view-timeline: --torra-tl;
+  }
+
+  body {
+    animation: roast-bg linear both;
+    animation-timeline: --torra-tl;
+    animation-range: contain;
+  }
+
+  /* Entradas suaves do capítulo final */
+  .reveal {
+    animation: reveal-in var(--dur) var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 15% entry 75%;
+  }
+}
+
+@keyframes drive-p {
+  from { --p: 0; }
+  to { --p: 1; }
+}
+
+@keyframes page-p {
+  from { --page-p: 0; }
+  to { --page-p: 1; }
+}
+
+@keyframes roast-bg {
+  from { --roast: 0; }
+  to { --roast: 1; }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+/* ---------- Fallback sem scroll-driven animations ---------- */
+
+.no-sda .reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.no-sda .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Loops decorativos (sempre CSS, pausados fora da tela) ---------- */
+
+.is-off .m-anim,
+.is-off .m-anim *,
+.is-off .steam {
+  animation-play-state: paused;
+}
+
+/* Espresso: fluxo nos dois bicos */
+.m-stream {
+  animation: flow 0.8s linear infinite;
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* V60: gota caindo + filete do despejo */
+.m-drop {
+  animation: drip 1.4s ease-in infinite;
+}
+
+@keyframes drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(26px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+.m-pour {
+  stroke-dasharray: 3 6;
+  animation: flow 1.2s linear infinite;
+}
+
+/* Prensa francesa: êmbolo desce e volta */
+.m-plunger {
+  animation: plunge 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes plunge {
+  to { transform: translateY(22px); }
+}
+
+/* Moka e xícara: vapor subindo */
+.m-steam {
+  animation: puff 2.4s ease-in-out infinite;
+}
+
+.m-steam--2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes puff {
+  0%, 100% {
+    opacity: 0.1;
+    transform: translateY(3px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-2px);
+  }
+}
+
+/* Cold brew: gelo flutuando */
+.m-ice--1 {
+  animation: bob 3.2s ease-in-out infinite alternate;
+}
+
+.m-ice--2 {
+  animation: bob 3.2s 1.1s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes bob {
+  to { transform: translateY(3px) rotate(4deg); }
+}
+
+.m-ice {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Vapor da xícara: loop sutil contínuo */
+.steam {
+  animation: cup-steam 3.4s ease-in-out infinite;
+}
+
+.steam--2 {
+  animation-delay: 1.1s;
+}
+
+.steam--3 {
+  animation-delay: 2.2s;
+}
+
+@keyframes cup-steam {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-4px);
+  }
+}

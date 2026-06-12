@@ -1,0 +1,136 @@
+/* ============================================================
+   BASE — reset, tipografia, acessibilidade
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* O fundo escurece junto com a torra (capítulo 3) e fica torrado até o fim */
+  background: color-mix(in oklab, var(--cafe-900), #060403 calc(var(--roast) * 70%));
+  color: var(--pergaminho);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--verde-cru);
+  color: var(--cafe-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--torra);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-variation-settings: "opsz" 100;
+}
+
+a {
+  color: inherit;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--verde-cru);
+}
+
+.lead {
+  font-size: var(--text-lead);
+  color: var(--pergaminho-dim);
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+
+/* ---------- Barra de progresso de leitura ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 10;
+  background: color-mix(in oklab, var(--pergaminho) 8%, transparent);
+}
+
+.progress__bar {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--page-p));
+  transform-origin: left center;
+  /* a linha de café "torra" conforme a leitura avança: verde-cru → torra */
+  background: color-mix(in oklab, var(--verde-cru), var(--torra) calc(var(--page-p) * 100%));
+}
+
+/* ---------- prefers-reduced-motion: versão estática completa ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Todas as cenas no estado final, sem pin de scroll */
+  [data-scene] {
+    --p: 1 !important;
+    height: auto !important;
+  }
+
+  [data-scene] .scene {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .progress {
+    display: none;
+  }
+}

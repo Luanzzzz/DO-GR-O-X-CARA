@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Grão à Xícara — uma experiência editorial sobre café</title>
+  <meta name="description" content="Todo café conta uma história. Uma jornada scrollytelling em seis capítulos: origem, torra, métodos e ritual. Página demonstrativa desenhada e programada por Luan." />
+  <meta name="theme-color" content="#14100D" />
+  <meta property="og:title" content="Do Grão à Xícara" />
+  <meta property="og:description" content="Uma experiência editorial scrollytelling sobre café, em seis capítulos." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 260'%3E%3Cpath fill='%238A9A5B' d='M110,25 C66,25 38,72 38,130 C38,188 66,235 110,235 C154,235 182,188 182,130 C182,72 154,25 110,25 Z'/%3E%3Cpath fill='none' stroke='%2314100D' stroke-width='12' stroke-linecap='round' d='M110,30 C76,84 144,176 110,230'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,WONK@0,9..144,300..900,0..1;1,9..144,300..900,0..1&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/chapters.css" />
+  <link rel="stylesheet" href="/src/styles/scroll.css" />
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- Sem JS e sem suporte a scroll-driven animations: mostra o estado final de cada cena -->
+  <noscript>
+    <style>
+      @supports not (animation-timeline: view()) {
+        [data-scene] { --p: 1; }
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- Barra de progresso de leitura: a "linha de café" enche e torra junto com a página -->
+  <div class="progress" aria-hidden="true"><i class="progress__bar"></i></div>
+
+  <main>
+
+    <!-- ===================== CAPÍTULO 1 · HERO ===================== -->
+    <section class="ch ch-hero" id="hero" data-scene aria-labelledby="hero-title">
+      <div class="scene">
+        <p class="eyebrow hero__eyebrow">Do grão à xícara · uma experiência editorial</p>
+
+        <h1 id="hero-title" class="hero__title">
+          <span class="sr-only">Todo café conta uma história</span>
+          <span class="hero__lines" aria-hidden="true">
+            <span class="hero-line"><span class="hero-word"><i class="lt" style="--i:0">T</i><i class="lt" style="--i:1">o</i><i class="lt" style="--i:2">d</i><i class="lt" style="--i:3">o</i></span> <span class="hero-word"><i class="lt" style="--i:4">c</i><i class="lt" style="--i:5">a</i><i class="lt" style="--i:6">f</i><i class="lt" style="--i:7">é</i></span></span>
+            <span class="hero-line"><span class="hero-word"><i class="lt" style="--i:8">c</i><i class="lt" style="--i:9">o</i><i class="lt" style="--i:10">n</i><i class="lt" style="--i:11">t</i><i class="lt" style="--i:12">a</i></span> <span class="hero-word"><i class="lt" style="--i:13">u</i><i class="lt" style="--i:14">m</i><i class="lt" style="--i:15">a</i></span></span>
+            <span class="hero-line hero-line--wonk"><span class="hero-word"><i class="lt" style="--i:16">h</i><i class="lt" style="--i:17">i</i><i class="lt" style="--i:18">s</i><i class="lt" style="--i:19">t</i><i class="lt" style="--i:20">ó</i><i class="lt" style="--i:21">r</i><i class="lt" style="--i:22">i</i><i class="lt" style="--i:23">a</i></span></span>
+          </span>
+        </h1>
+
+        <!-- Grão central: rotaciona e se parte ao meio com o scroll, revelando o verde-cru -->
+        <svg class="hero-bean" viewBox="0 0 220 260" aria-hidden="true" focusable="false">
+          <ellipse class="hero-bean__core" cx="110" cy="130" rx="22" ry="92" />
+          <path class="hero-bean__half hero-bean__half--l" d="M110,25 C66,25 38,72 38,130 C38,188 66,235 110,235 C70,180 150,80 110,25 Z" />
+          <path class="hero-bean__half hero-bean__half--r" d="M110,25 C154,25 182,72 182,130 C182,188 154,235 110,235 C70,180 150,80 110,25 Z" />
+        </svg>
+
+        <p class="hero__sub">Seis capítulos entre a terra e o ritual.<br />Role para partir o grão.</p>
+        <p class="hero__hint" aria-hidden="true">↓</p>
+      </div>
+    </section>
+
+    <!-- ===================== CAPÍTULO 2 · A ORIGEM ===================== -->
+    <section class="ch ch-origem" id="origem" data-scene aria-labelledby="origem-title">
+      <div class="scene">
+        <header class="ch__head">
+          <p class="eyebrow">Capítulo 02</p>
+          <h2 id="origem-title">A Origem</h2>
+          <p class="lead">Antes do aroma existe o lugar. Quatro terroirs do cinturão brasileiro do café, quatro personalidades na xícara.</p>
+        </header>
+
+        <div class="origem__grid">
+          <svg class="origem__map" viewBox="0 0 380 400" role="img"
+               aria-label="Mapa estilizado do Brasil com as quatro regiões produtoras destacadas no Sudeste: Cerrado Mineiro, Mogiana, Sul de Minas e Espírito Santo">
+            <path class="map__land" d="M201,8 L217,52 L267,75 L319,87 L346,105 L352,130 L319,180 L303,253 L277,280 L249,290 L229,326 L185,387 L150,350 L174,305 L164,270 L147,235 L124,213 L78,158 L8,144 L37,92 L64,38 L99,23 L124,8 L162,31 Z" />
+            <g class="map__dot map__dot--1"><circle class="dot__halo" cx="243" cy="237" r="14" /><circle class="dot__core" cx="243" cy="237" r="5" /></g>
+            <g class="map__dot map__dot--2"><circle class="dot__halo" cx="232" cy="258" r="14" /><circle class="dot__core" cx="232" cy="258" r="5" /></g>
+            <g class="map__dot map__dot--3"><circle class="dot__halo" cx="257" cy="268" r="14" /><circle class="dot__core" cx="257" cy="268" r="5" /></g>
+            <g class="map__dot map__dot--4"><circle class="dot__halo" cx="296" cy="250" r="14" /><circle class="dot__core" cx="296" cy="250" r="5" /></g>
+          </svg>
+
+          <ol class="origem__list">
+            <li class="region region--1">
+              <h3>Cerrado Mineiro</h3>
+              <dl class="region__meta">
+                <div><dt>Altitude</dt><dd>800–1.300 m</dd></div>
+                <div><dt>Notas</dt><dd>chocolate, nozes, caramelo</dd></div>
+              </dl>
+            </li>
+            <li class="region region--2">
+              <h3>Mogiana</h3>
+              <dl class="region__meta">
+                <div><dt>Altitude</dt><dd>900–1.100 m</dd></div>
+                <div><dt>Notas</dt><dd>cacau, frutas amarelas, corpo denso</dd></div>
+              </dl>
+            </li>
+            <li class="region region--3">
+              <h3>Sul de Minas</h3>
+              <dl class="region__meta">
+                <div><dt>Altitude</dt><dd>950–1.350 m</dd></div>
+                <div><dt>Notas</dt><dd>doçura cítrica, mel, floral</dd></div>
+              </dl>
+            </li>
+            <li class="region region--4">
+              <h3>Montanhas do Espírito Santo</h3>
+              <dl class="region__meta">
+                <div><dt>Altitude</dt><dd>700–1.200 m</dd></div>
+                <div><dt>Notas</dt><dd>frutado, especiarias, acidez vinhosa</dd></div>
+              </dl>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CAPÍTULO 3 · A TORRA ===================== -->
+    <section class="ch ch-torra" id="torra" data-scene aria-labelledby="torra-title">
+      <div class="scene">
+        <header class="ch__head ch__head--center">
+          <p class="eyebrow">Capítulo 03</p>
+          <h2 id="torra-title">A Torra</h2>
+        </header>
+
+        <!-- Um único grão que escurece com o scroll — e a página escurece junto -->
+        <svg class="torra__bean" viewBox="0 0 220 260" aria-hidden="true" focusable="false">
+          <path class="torra__bean-body" d="M110,25 C66,25 38,72 38,130 C38,188 66,235 110,235 C154,235 182,188 182,130 C182,72 154,25 110,25 Z" />
+          <path class="torra__bean-crease" d="M110,30 C76,84 144,176 110,230" />
+        </svg>
+
+        <div class="torra__ruler" aria-hidden="true">
+          <div class="ruler__track"><i class="ruler__marker"></i></div>
+          <ol class="ruler__labels">
+            <li>Cru</li><li>Clara</li><li>Média</li><li>Escura</li>
+          </ol>
+        </div>
+
+        <div class="torra__stages">
+          <article class="stage stage--1">
+            <h3>Verde · cru</h3>
+            <p>Herbal, vegetal, ácido. Ainda não é café — é potencial puro esperando o fogo.</p>
+            <p class="stage__temp">~20 °C · antes do forno</p>
+          </article>
+          <article class="stage stage--2">
+            <h3>Torra clara</h3>
+            <p>Acidez vibrante, notas florais e cítricas. O primeiro crack acaba de acontecer.</p>
+            <p class="stage__temp">~196 °C · primeiro crack</p>
+          </article>
+          <article class="stage stage--3">
+            <h3>Torra média</h3>
+            <p>O ponto do equilíbrio: caramelo, chocolate ao leite, corpo redondo e doce.</p>
+            <p class="stage__temp">~210 °C · pico aromático</p>
+          </article>
+          <article class="stage stage--4">
+            <h3>Torra escura</h3>
+            <p>Intensidade: cacau amargo, defumado, corpo denso. O açúcar virou fumaça.</p>
+            <p class="stage__temp">~225 °C · segundo crack</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CAPÍTULO 4 · OS MÉTODOS ===================== -->
+    <section class="ch ch-metodos" id="metodos" data-scene aria-labelledby="metodos-title">
+      <div class="scene">
+        <header class="ch__head metodos__head">
+          <p class="eyebrow">Capítulo 04</p>
+          <h2 id="metodos-title">Os Métodos</h2>
+          <p class="lead">Cinco caminhos da água até o grão.<span class="metodos__hint"> Role — a estante anda na horizontal.</span></p>
+        </header>
+
+        <ul class="methods-track">
+          <li><article class="method-card">
+            <svg class="method-card__art m-anim" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <rect class="mk" x="28" y="14" width="64" height="22" rx="4" />
+              <path class="mk" d="M44,36 L76,36 L72,50 L48,50 Z" />
+              <line class="mk" x1="76" y1="42" x2="94" y2="42" />
+              <line class="m-stream m-stream--1" x1="54" y1="52" x2="54" y2="78" />
+              <line class="m-stream m-stream--2" x1="66" y1="52" x2="66" y2="78" />
+              <path class="mk" d="M44,82 L76,82 L72,100 L48,100 Z" />
+            </svg>
+            <h3>Espresso</h3>
+            <p class="method-card__desc">Nove bares de pressão, trinta segundos, um golpe de intensidade com crema.</p>
+            <dl class="method-card__meta">
+              <div><dt>Extração</dt><dd>25–30 s</dd></div>
+              <div><dt>Moagem</dt><dd>fina</dd></div>
+            </dl>
+          </article></li>
+
+          <li><article class="method-card">
+            <svg class="method-card__art m-anim" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path class="m-pour" d="M60,8 C52,14 68,20 60,26" />
+              <circle class="m-drop" cx="60" cy="34" r="3.5" />
+              <path class="mk" d="M34,40 L86,40 L64,72 L56,72 Z" />
+              <line class="mk mk--thin" x1="44" y1="46" x2="58" y2="66" />
+              <line class="mk mk--thin" x1="76" y1="46" x2="62" y2="66" />
+              <path class="mk" d="M40,84 L80,84 L76,104 L44,104 Z" />
+            </svg>
+            <h3>V60</h3>
+            <p class="method-card__desc">Despejo em espiral sobre o filtro cônico: limpeza, clareza e doçura delicada.</p>
+            <dl class="method-card__meta">
+              <div><dt>Extração</dt><dd>2min30–3min</dd></div>
+              <div><dt>Moagem</dt><dd>média-fina</dd></div>
+            </dl>
+          </article></li>
+
+          <li><article class="method-card">
+            <svg class="method-card__art m-anim" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <g class="m-plunger">
+                <circle class="mk" cx="60" cy="14" r="5" />
+                <line class="mk" x1="60" y1="19" x2="60" y2="52" />
+                <line class="mk" x1="42" y1="52" x2="78" y2="52" />
+              </g>
+              <path class="mk" d="M38,34 L82,34 L82,102 L38,102 Z" />
+              <line class="mk" x1="82" y1="48" x2="94" y2="58" />
+              <rect class="m-brew" x="41" y="72" width="38" height="27" />
+            </svg>
+            <h3>Prensa Francesa</h3>
+            <p class="method-card__desc">Imersão total e filtro de metal: óleos preservados, corpo e textura máximos.</p>
+            <dl class="method-card__meta">
+              <div><dt>Extração</dt><dd>4 min</dd></div>
+              <div><dt>Moagem</dt><dd>grossa</dd></div>
+            </dl>
+          </article></li>
+
+          <li><article class="method-card">
+            <svg class="method-card__art m-anim" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path class="m-steam m-steam--1" d="M52,26 C48,20 56,16 52,8" />
+              <path class="m-steam m-steam--2" d="M68,26 C64,20 72,16 68,8" />
+              <circle class="mk" cx="60" cy="34" r="4" />
+              <path class="mk" d="M44,38 L76,38 L70,62 L50,62 Z" />
+              <path class="mk" d="M48,62 L72,62 L78,100 L42,100 Z" />
+              <line class="mk" x1="76" y1="44" x2="92" y2="52" />
+            </svg>
+            <h3>Moka</h3>
+            <p class="method-card__desc">O vapor sobe pela coluna e a cozinha inteira fica sabendo: espresso doméstico italiano.</p>
+            <dl class="method-card__meta">
+              <div><dt>Extração</dt><dd>4–5 min</dd></div>
+              <div><dt>Moagem</dt><dd>fina-média</dd></div>
+            </dl>
+          </article></li>
+
+          <li><article class="method-card">
+            <svg class="method-card__art m-anim" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path class="mk" d="M40,18 L80,18 L80,100 L40,100 Z" />
+              <line class="mk" x1="34" y1="18" x2="86" y2="18" />
+              <rect class="m-brew" x="43" y="34" width="34" height="63" />
+              <rect class="m-ice m-ice--1" x="48" y="42" width="13" height="13" rx="2" />
+              <rect class="m-ice m-ice--2" x="60" y="60" width="13" height="13" rx="2" />
+            </svg>
+            <h3>Cold Brew</h3>
+            <p class="method-card__desc">Água fria e paciência de um dia inteiro: doçura natural, zero amargor, zero pressa.</p>
+            <dl class="method-card__meta">
+              <div><dt>Extração</dt><dd>12–24 h</dd></div>
+              <div><dt>Moagem</dt><dd>grossa</dd></div>
+            </dl>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CAPÍTULO 5 · A XÍCARA ===================== -->
+    <section class="ch ch-xicara" id="xicara" data-scene aria-labelledby="xicara-title">
+      <div class="scene">
+        <header class="ch__head ch__head--center">
+          <p class="eyebrow">Capítulo 05</p>
+          <h2 id="xicara-title">A Xícara</h2>
+        </header>
+
+        <svg class="cup" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="cup-inner">
+              <path d="M96,96 L264,96 C264,150 250,196 232,214 L128,214 C110,196 96,150 96,96 Z" />
+            </clipPath>
+          </defs>
+          <g class="cup__steam">
+            <path class="steam steam--1" d="M140,84 C132,68 148,58 140,40 C134,28 144,20 140,8" />
+            <path class="steam steam--2" d="M180,88 C172,70 188,60 180,42 C174,30 184,22 180,8" />
+            <path class="steam steam--3" d="M220,84 C212,68 228,58 220,40 C214,28 224,20 220,8" />
+          </g>
+          <g clip-path="url(#cup-inner)">
+            <g class="cup__coffee">
+              <rect class="cup__coffee-body" x="90" y="100" width="180" height="120" />
+              <rect class="cup__crema" x="90" y="100" width="180" height="7" />
+            </g>
+          </g>
+          <path class="cup__body" d="M92,92 L268,92 C268,152 252,200 232,218 L128,218 C108,200 92,152 92,92 Z" />
+          <path class="cup__handle" d="M268,110 C300,110 304,168 266,176" />
+          <line class="cup__saucer" x1="76" y1="242" x2="284" y2="242" />
+          <line class="cup__saucer cup__saucer--sm" x1="116" y1="256" x2="244" y2="256" />
+        </svg>
+
+        <blockquote class="cup-phrase">
+          <p><span class="cup-phrase__l1">O ritual nunca foi sobre o café.</span><br />
+          <span class="cup-phrase__l2">É sobre o tempo que você devolve a si&nbsp;mesmo.</span></p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== CAPÍTULO 6 · ASSINATURA ===================== -->
+    <section class="ch ch-cta" id="assinatura" aria-labelledby="cta-title">
+      <div class="cta__inner">
+        <p class="eyebrow reveal">Capítulo 06 · fim da jornada</p>
+        <h2 id="cta-title" class="cta__title reveal">Essa página foi desenhada<br />e programada por <em class="cta__name">Luan</em></h2>
+        <p class="lead cta__lead reveal">Sem frameworks de UI, sem imagens de stock, sem template. HTML, CSS, SVG e a sua marca no lugar do café.</p>
+
+        <!-- Troque o número do WhatsApp aqui e no README -->
+        <a class="cta__btn reveal"
+           href="https://wa.me/5511999999999?text=Oi%20Luan!%20Vi%20a%20p%C3%A1gina%20%27Do%20Gr%C3%A3o%20%C3%A0%20X%C3%ADcara%27%20e%20quero%20uma%20experi%C3%AAncia%20assim%20pro%20meu%20neg%C3%B3cio."
+           target="_blank" rel="noopener">
+          Quero uma experiência assim pro meu negócio <span aria-hidden="true">→</span>
+        </a>
+
+        <p class="cta__badge reveal">✦ Página demonstrativa — nenhum produto à venda</p>
+        <footer class="cta__footer reveal">
+          <p>© 2026 Luan · feito à mão com HTML, CSS scroll-driven e SVG · zero imagens, zero frameworks</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

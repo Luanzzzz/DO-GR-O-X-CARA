@@ -1,0 +1,800 @@
+/* ============================================================
+   CAPÍTULOS — layout mobile-first das 6 cenas
+   Todo o visual deriva de --p (progresso da cena, 0 → 1):
+   o driver é CSS scroll-driven quando suportado, JS quando não.
+   ============================================================ */
+
+.ch {
+  position: relative;
+}
+
+/* Lazy-render das seções abaixo da dobra (alturas explícitas ⇒ zero CLS) */
+.ch-origem,
+.ch-torra,
+.ch-metodos,
+.ch-xicara {
+  content-visibility: auto;
+}
+
+/* Cena fixada enquanto a seção alta rola por trás */
+[data-scene] .scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--gutter) * 0.75) var(--gutter);
+}
+
+.ch__head {
+  margin-bottom: clamp(1.25rem, 3vh, 2.5rem);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ch__head--center {
+  text-align: center;
+  justify-items: center;
+}
+
+/* ===================== 1 · HERO ===================== */
+
+.ch-hero {
+  height: 180vh;
+  /* o grão se parte na segunda metade do scroll do capítulo */
+  --split: clamp(0, (var(--p) - 0.45) / 0.4, 1);
+}
+
+.ch-hero .scene {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  font-weight: 620;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+  transform: translateY(calc(var(--p) * -4vh));
+}
+
+/* o eyebrow sai de cena antes do título subir sobre ele */
+.hero__eyebrow {
+  opacity: calc(1 - clamp(0, var(--p) * 2.5, 1));
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-line--wonk {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+  color: var(--torra);
+}
+
+.hero-word {
+  display: inline-block;
+}
+
+/* Letras revelando como vapor que sobe (animação de entrada, CSS puro) */
+.lt {
+  display: inline-block;
+  font-style: inherit;
+  opacity: 0;
+  animation: steam-in 0.9s var(--ease-out) forwards;
+  animation-delay: calc(0.25s + var(--i) * 0.04s);
+}
+
+@keyframes steam-in {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(0.5em) scale(1.05);
+  }
+  60% {
+    opacity: 0.9;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.hero-bean {
+  height: clamp(140px, 26svh, 240px);
+  width: auto;
+  transform: rotate(calc(var(--p) * 420deg)) scale(calc(1 + var(--p) * 0.1));
+}
+
+.hero-bean__half {
+  fill: var(--roast-medium);
+  transform-box: fill-box;
+}
+
+.hero-bean__half--l {
+  transform: translateX(calc(var(--split) * -26px)) rotate(calc(var(--split) * -6deg));
+  transform-origin: 90% 50%;
+}
+
+.hero-bean__half--r {
+  transform: translateX(calc(var(--split) * 26px)) rotate(calc(var(--split) * 6deg));
+  transform-origin: 10% 50%;
+}
+
+/* dentro de todo café torrado existe um grão verde */
+.hero-bean__core {
+  fill: var(--verde-cru);
+  opacity: var(--split);
+}
+
+.hero__eyebrow,
+.hero__sub {
+  animation: fade-up 1s var(--ease-out) both;
+  animation-delay: 1.1s;
+}
+
+.hero__sub {
+  color: var(--pergaminho-dim);
+  text-wrap: balance;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.hero__hint {
+  font-size: 1.5rem;
+  color: var(--verde-cru);
+  opacity: calc(1 - clamp(0, var(--p) * 5, 1));
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes hint-bob {
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
+/* ===================== 2 · A ORIGEM ===================== */
+
+.ch-origem {
+  height: 240vh;
+  /* janelas sequenciais: cada região acende e permanece acesa */
+  --r1: clamp(0, (var(--p) - 0.06) / 0.16, 1);
+  --r2: clamp(0, (var(--p) - 0.3) / 0.16, 1);
+  --r3: clamp(0, (var(--p) - 0.54) / 0.16, 1);
+  --r4: clamp(0, (var(--p) - 0.78) / 0.16, 1);
+}
+
+.ch-origem .scene {
+  justify-content: center;
+}
+
+.origem__grid {
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  align-items: center;
+  min-height: 0;
+}
+
+.origem__map {
+  width: min(300px, 64vw);
+  justify-self: center;
+}
+
+.map__land {
+  fill: color-mix(in oklab, var(--cafe-700) 70%, transparent);
+  stroke: color-mix(in oklab, var(--pergaminho) 35%, transparent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.map__dot--1 { --r: var(--r1); }
+.map__dot--2 { --r: var(--r2); }
+.map__dot--3 { --r: var(--r3); }
+.map__dot--4 { --r: var(--r4); }
+
+.dot__core {
+  fill: color-mix(in oklab, var(--pergaminho-dim), var(--torra) calc(var(--r) * 100%));
+  transform: scale(calc(0.6 + var(--r) * 0.6));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dot__halo {
+  fill: none;
+  stroke: var(--torra);
+  stroke-width: 1.5;
+  opacity: calc(var(--r) * 0.6);
+  transform: scale(calc(0.4 + var(--r) * 0.6));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.origem__list {
+  display: grid;
+  gap: clamp(0.875rem, 2.2vh, 1.75rem);
+}
+
+.region--1 { --r: var(--r1); }
+.region--2 { --r: var(--r2); }
+.region--3 { --r: var(--r3); }
+.region--4 { --r: var(--r4); }
+
+.region {
+  border-left: 2px solid color-mix(in oklab, var(--cafe-700), var(--verde-cru) calc(var(--r) * 100%));
+  padding-left: 1.25rem;
+  /* o "apagado" vem da cor, não de opacity, para nunca cair de 4.5:1 */
+  opacity: calc(0.82 + var(--r) * 0.18);
+  transform: translateX(calc((1 - var(--r)) * 1rem));
+}
+
+.region h3 {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  margin-bottom: 0.375rem;
+  color: color-mix(in oklab, var(--pergaminho) calc(64% + var(--r) * 36%), transparent);
+}
+
+.region__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+.region__meta div {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.region__meta dt {
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--verde-cru);
+}
+
+.region__meta dd {
+  margin: 0;
+  color: color-mix(in oklab, var(--pergaminho) 72%, transparent);
+  font-size: 0.9375rem;
+}
+
+/* ===================== 3 · A TORRA ===================== */
+
+.ch-torra {
+  height: 300vh;
+  /* três segmentos sequenciais de interpolação de cor */
+  --t1: clamp(0, var(--p) / 0.3, 1);
+  --t2: clamp(0, (var(--p) - 0.33) / 0.3, 1);
+  --t3: clamp(0, (var(--p) - 0.66) / 0.3, 1);
+  --mix-a: color-mix(in oklab, var(--roast-green), var(--roast-cinnamon) calc(var(--t1) * 100%));
+  --mix-b: color-mix(in oklab, var(--mix-a), var(--roast-medium) calc(var(--t2) * 100%));
+  --bean-fill: color-mix(in oklab, var(--mix-b), var(--roast-dark) calc(var(--t3) * 100%));
+  /* crossfade dos textos de sabor */
+  --s1: calc(1 - clamp(0, (var(--p) - 0.2) / 0.08, 1));
+  --s2: calc(clamp(0, (var(--p) - 0.2) / 0.08, 1) - clamp(0, (var(--p) - 0.5) / 0.08, 1));
+  --s3: calc(clamp(0, (var(--p) - 0.5) / 0.08, 1) - clamp(0, (var(--p) - 0.8) / 0.08, 1));
+  --s4: clamp(0, (var(--p) - 0.8) / 0.08, 1);
+}
+
+.ch-torra .scene {
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+}
+
+.torra__bean {
+  height: clamp(140px, 28svh, 260px);
+  width: auto;
+  transform: scale(calc(1 + var(--p) * 0.08));
+}
+
+.torra__bean-body {
+  fill: var(--bean-fill);
+}
+
+.torra__bean-crease {
+  fill: none;
+  stroke: color-mix(in oklab, var(--bean-fill), #000 35%);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.torra__ruler {
+  width: min(540px, 86vw);
+  display: grid;
+  gap: 0.625rem;
+}
+
+.ruler__track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--roast-green),
+    var(--roast-cinnamon) 33%,
+    var(--roast-medium) 66%,
+    var(--roast-dark)
+  );
+}
+
+.ruler__marker {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 100%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bean-fill);
+  border: 2px solid var(--pergaminho);
+  transform: translate(-50%, -50%);
+}
+
+.ruler__labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--pergaminho-dim);
+}
+
+.ruler__labels li {
+  text-align: center;
+}
+
+.ruler__labels li:first-child {
+  text-align: left;
+}
+
+.ruler__labels li:last-child {
+  text-align: right;
+}
+
+.torra__stages {
+  display: grid;
+  text-align: center;
+  max-width: 46ch;
+}
+
+.stage {
+  grid-area: 1 / 1;
+}
+
+.stage--1 { opacity: var(--s1); }
+.stage--2 { opacity: var(--s2); }
+.stage--3 { opacity: var(--s3); }
+.stage--4 { opacity: var(--s4); }
+
+.stage h3 {
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  margin-bottom: 0.5rem;
+}
+
+.stage p {
+  color: var(--pergaminho-dim);
+  text-wrap: pretty;
+}
+
+.stage__temp {
+  margin-top: 0.625rem;
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--torra);
+}
+
+/* ===================== 4 · OS MÉTODOS ===================== */
+
+.ch-metodos {
+  height: 320vh;
+}
+
+.ch-metodos .scene {
+  padding-inline: 0;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vh, 3rem);
+}
+
+.metodos__head {
+  padding-inline: var(--gutter);
+}
+
+.methods-track {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  width: max-content;
+  padding-inline: var(--gutter);
+  /* scroll vertical vira deslocamento horizontal; min() impede
+     deslocamento positivo quando o trilho cabe na viewport */
+  transform: translateX(calc(var(--p) * min(0px, 100vw - 100%)));
+  will-change: transform;
+}
+
+.methods-track li {
+  flex: none;
+  display: flex;
+}
+
+.method-card {
+  width: min(22rem, 78vw);
+  background: color-mix(in oklab, var(--cafe-700) 72%, transparent);
+  border: 1px solid color-mix(in oklab, var(--pergaminho) 10%, transparent);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vh, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.method-card__art {
+  width: clamp(5rem, 12svh, 7rem);
+  height: auto;
+}
+
+.method-card h3 {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+}
+
+.method-card__desc {
+  color: var(--pergaminho-dim);
+  font-size: 0.9375rem;
+  flex: 1;
+  text-wrap: pretty;
+}
+
+.method-card__meta {
+  display: flex;
+  gap: 2.5rem;
+  border-top: 1px solid color-mix(in oklab, var(--pergaminho) 10%, transparent);
+  padding-top: 0.875rem;
+}
+
+.method-card__meta dt {
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--verde-cru);
+}
+
+.method-card__meta dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+
+/* Traços das ilustrações */
+.mk {
+  fill: none;
+  stroke: var(--pergaminho);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.mk--thin {
+  stroke-width: 1.25;
+  opacity: 0.45;
+}
+
+.m-brew {
+  fill: #3b2417;
+}
+
+.m-stream {
+  stroke: var(--torra);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 4 8;
+}
+
+.m-drop {
+  fill: var(--torra);
+}
+
+.m-pour,
+.m-steam {
+  fill: none;
+  stroke: var(--pergaminho-dim);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.m-ice {
+  fill: none;
+  stroke: var(--verde-cru);
+  stroke-width: 2;
+}
+
+/* ===================== 5 · A XÍCARA ===================== */
+
+.ch-xicara {
+  height: 240vh;
+  --w1: clamp(0, (var(--p) - 0.2) / 0.2, 1);
+  --w2: clamp(0, (var(--p) - 0.5) / 0.2, 1);
+}
+
+.ch-xicara .scene {
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+}
+
+.cup {
+  height: clamp(180px, 34svh, 300px);
+  width: auto;
+}
+
+.cup__body,
+.cup__handle {
+  fill: none;
+  stroke: var(--pergaminho);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.cup__saucer {
+  stroke: var(--pergaminho-dim);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cup__saucer--sm {
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+/* o café sobe na xícara com o scroll (apenas transform, dentro do clip) */
+.cup__coffee {
+  transform: translateY(calc((1 - var(--p)) * 125px));
+}
+
+.cup__coffee-body {
+  fill: #3b2417;
+}
+
+.cup__crema {
+  fill: var(--torra);
+  opacity: 0.85;
+}
+
+.cup__steam {
+  opacity: calc(clamp(0, (var(--p) - 0.6) / 0.25, 1));
+}
+
+.steam {
+  fill: none;
+  stroke: var(--pergaminho-dim);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.cup-phrase {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 60;
+  font-size: clamp(1.375rem, 2.8vw, 2.25rem);
+  line-height: 1.35;
+  text-align: center;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+
+.cup-phrase__l1,
+.cup-phrase__l2 {
+  display: inline-block;
+}
+
+.cup-phrase__l1 {
+  opacity: var(--w1);
+  transform: translateY(calc((1 - var(--w1)) * 0.5em));
+}
+
+.cup-phrase__l2 {
+  color: var(--torra);
+  opacity: var(--w2);
+  transform: translateY(calc((1 - var(--w2)) * 0.5em));
+}
+
+/* ===================== 6 · ASSINATURA / CTA ===================== */
+
+.ch-cta {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-section) var(--gutter);
+}
+
+.cta__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  max-width: 60rem;
+}
+
+.cta__title {
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  font-weight: 480;
+}
+
+.cta__name {
+  font-style: italic;
+  font-weight: 700;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+  color: var(--torra);
+}
+
+.cta__lead {
+  max-width: 44ch;
+}
+
+.cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+  padding: 1.05rem 1.75rem;
+  border-radius: 999px;
+  background: var(--torra);
+  color: var(--cafe-900);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.cta__btn span {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.cta__btn:hover,
+.cta__btn:focus-visible {
+  background: var(--verde-cru);
+  transform: translateY(-2px);
+}
+
+.cta__btn:hover span {
+  transform: translateX(4px);
+}
+
+.cta__badge {
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--verde-cru);
+  border: 1px solid color-mix(in oklab, var(--verde-cru) 45%, transparent);
+  border-radius: 999px;
+  padding: 0.5rem 1.125rem;
+}
+
+.cta__footer {
+  margin-top: 2.5rem;
+  font-size: var(--text-micro);
+  color: var(--pergaminho-dim);
+}
+
+/* ===================== RESPONSIVO ===================== */
+
+@media (min-width: 900px) {
+  .origem__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .origem__map {
+    width: min(420px, 38vw);
+  }
+}
+
+/* Em telas estreitas o mapa vira pano de fundo da lista,
+   garantindo que a cena sticky caiba em 100svh */
+@media (max-width: 899px) {
+  .origem__grid {
+    position: relative;
+    align-content: center;
+  }
+
+  .origem__map {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(300px, 76vw);
+    opacity: 0.3;
+    z-index: -1;
+  }
+}
+
+/* Capítulo 4 no mobile: stack vertical com scroll-snap */
+@media (max-width: 767px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .ch-metodos {
+    height: auto;
+  }
+
+  .ch-metodos .scene {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding-block: var(--space-section) 0;
+  }
+
+  .methods-track {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    transform: none !important;
+    padding-block: 0.5rem 3rem;
+  }
+
+  .methods-track li {
+    scroll-snap-align: center;
+  }
+
+  .metodos__hint {
+    display: none;
+  }
+}
+
+/* Versão estática (reduced motion): conteúdo completo, sem pin */
+@media (prefers-reduced-motion: reduce) {
+  .ch-metodos .scene {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .methods-track {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    transform: none !important;
+    padding-block: 1rem 3rem;
+  }
+
+  .torra__stages {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2rem;
+    max-width: none;
+    text-align: left;
+  }
+
+  .stage {
+    grid-area: auto;
+    opacity: 1 !important;
+  }
+
+  [data-scene] .scene {
+    padding-block: var(--space-section);
+  }
+
+  .hero__hint,
+  .metodos__hint {
+    display: none;
+  }
+
+  /* hero estático e legível: sem deslocamento nem rotação */
+  .hero__title,
+  .hero-bean {
+    transform: none;
+  }
+
+  .hero__eyebrow {
+    opacity: 1;
+  }
+}

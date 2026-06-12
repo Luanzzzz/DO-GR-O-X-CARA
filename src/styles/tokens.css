@@ -1,0 +1,61 @@
+/* ============================================================
+   TOKENS — Do Grão à Xícara
+   Paleta própria: café escuro + pergaminho + torra + verde-cru
+   ============================================================ */
+
+/* Progresso de cada cena (0 → 1). Registrado para poder ser
+   interpolado por keyframes dirigidas pelo scroll. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Progresso de leitura da página inteira (barra do topo). */
+@property --page-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Progresso da torra propagado para o fundo do <body>. */
+@property --roast {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  /* Cores */
+  --cafe-900: #14100d;
+  --cafe-700: #2a211a;
+  --pergaminho: #e8dcc8;
+  --torra: #d4742c;
+  --verde-cru: #8a9a5b;
+  --pergaminho-dim: color-mix(in oklab, var(--pergaminho) 62%, transparent);
+
+  /* Escala de torra (capítulo 3) */
+  --roast-green: #8a9a5b;
+  --roast-cinnamon: #c68b59;
+  --roast-medium: #6f4e37;
+  --roast-dark: #2a1b12;
+
+  /* Tipografia */
+  --font-display: "Fraunces", georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+
+  --text-hero: clamp(3rem, 11vw, 10rem);
+  --text-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-body: clamp(1rem, 1.2vw, 1.125rem);
+  --text-micro: 0.8125rem;
+
+  /* Espaço & ritmo */
+  --space-section: clamp(6rem, 14vh, 12rem);
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --radius: 1.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.8s;
+}
