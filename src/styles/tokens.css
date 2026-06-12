@@ -25,6 +25,13 @@
   initial-value: 0;
 }
 
+/* Cor dos grãos viajantes — interpolada ao longo da jornada da página. */
+@property --bean-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6f4e37;
+}
+
 :root {
   /* Cores */
   --cafe-900: #14100d;

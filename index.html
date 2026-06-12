@@ -35,78 +35,39 @@
   <!-- Barra de progresso de leitura: a "linha de café" enche e torra junto com a página -->
   <div class="progress" aria-hidden="true"><i class="progress__bar"></i></div>
 
+  <!-- Biblioteca de símbolos compartilhados -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="bean-sheen" x1="0" y1="0" x2="0.9" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.26" />
+        <stop offset="0.55" stop-color="#fff" stop-opacity="0" />
+      </linearGradient>
+      <symbol id="bean-mini" viewBox="0 0 48 48">
+        <path style="fill:var(--bean-tint,#6f4e37)" d="M24,5 C14,5 8,13 8,24 C8,35 14,43 24,43 C34,43 40,35 40,24 C40,13 34,5 24,5 Z" />
+        <path fill="url(#bean-sheen)" d="M24,5 C14,5 8,13 8,24 C8,35 14,43 24,43 C34,43 40,35 40,24 C40,13 34,5 24,5 Z" />
+        <path style="fill:none;stroke:color-mix(in oklab,var(--bean-tint,#6f4e37),#000 38%);stroke-width:2.5;stroke-linecap:round" d="M24,7 C18,18 30,30 24,41" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Grãos viajantes: acompanham a narrativa da página inteira
+       (caem no hero, viram semente na origem, torram na torra,
+        são moídos nos métodos e servidos na xícara) -->
+  <div class="bean-field" aria-hidden="true">
+    <svg class="bf-bean" viewBox="0 0 48 48" style="--x0:8vw; --y0:22vh; --sc:1; --dx:-1; --spin:720deg; --jx:-7vw; --jy:-4vh; --o:0.95"><g class="bf-float"><use href="#bean-mini" /></g></svg>
+    <svg class="bf-bean" viewBox="0 0 48 48" style="--x0:88vw; --y0:18vh; --sc:0.85; --dx:1; --spin:-540deg; --jx:6vw; --jy:-2vh; --o:0.9"><g class="bf-float"><use href="#bean-mini" /></g></svg>
+    <svg class="bf-bean" viewBox="0 0 48 48" style="--x0:22vw; --y0:64vh; --sc:0.7; --dx:-0.6; --spin:900deg; --jx:-3vw; --jy:5vh; --o:0.75"><g class="bf-float"><use href="#bean-mini" /></g></svg>
+    <svg class="bf-bean" viewBox="0 0 48 48" style="--x0:78vw; --y0:60vh; --sc:1.1; --dx:0.8; --spin:600deg; --jx:8vw; --jy:3vh; --o:1"><g class="bf-float"><use href="#bean-mini" /></g></svg>
+    <svg class="bf-bean" viewBox="0 0 48 48" style="--x0:30vw; --y0:10vh; --sc:0.6; --dx:-0.3; --spin:-720deg; --jx:-5vw; --jy:1vh; --o:0.65"><g class="bf-float"><use href="#bean-mini" /></g></svg>
+    <svg class="bf-bean" viewBox="0 0 48 48" style="--x0:64vw; --y0:8vh; --sc:0.75; --dx:0.5; --spin:810deg; --jx:3vw; --jy:-6vh; --o:0.8"><g class="bf-float"><use href="#bean-mini" /></g></svg>
+    <svg class="bf-bean" viewBox="0 0 48 48" style="--x0:93vw; --y0:44vh; --sc:0.9; --dx:1; --spin:-640deg; --jx:0vw; --jy:7vh; --o:0.85"><g class="bf-float"><use href="#bean-mini" /></g></svg>
+  </div>
+
   <main>
 
     <!-- ===================== CAPÍTULO 1 · HERO ===================== -->
     <section class="ch ch-hero" id="hero" data-scene aria-labelledby="hero-title">
       <div class="scene">
-        <!-- Biblioteca de símbolos: grão + formas de servir (capítulo 1) -->
-        <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-          <defs>
-            <symbol id="bean-mini" viewBox="0 0 48 48">
-              <path style="fill:#6f4e37" d="M24,5 C14,5 8,13 8,24 C8,35 14,43 24,43 C34,43 40,35 40,24 C40,13 34,5 24,5 Z" />
-              <path style="fill:none;stroke:#46301f;stroke-width:2.5;stroke-linecap:round" d="M24,7 C18,18 30,30 24,41" />
-            </symbol>
-            <symbol id="sv-xicara" viewBox="0 0 48 48">
-              <g style="fill:none;stroke:var(--serve-ink,#e8dcc8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
-                <path d="M9,17 L33,17 C33,26 30,32 26,34 L16,34 C12,32 9,26 9,17 Z" />
-                <path d="M33,20 C39,20 40,29 32,30" />
-                <path d="M7,40 L35,40" />
-              </g>
-            </symbol>
-            <symbol id="sv-termico" viewBox="0 0 48 48">
-              <g style="fill:none;stroke:var(--serve-ink,#e8dcc8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
-                <rect x="15" y="6" width="18" height="6" rx="2" />
-                <path d="M16,12 L32,12 L30,42 L18,42 Z" />
-                <path d="M17,22 L31,22" />
-              </g>
-            </symbol>
-            <symbol id="sv-taca" viewBox="0 0 48 48">
-              <g style="fill:none;stroke:var(--serve-ink,#e8dcc8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
-                <path d="M13,9 L35,9 L32,42 L16,42 Z" />
-                <path d="M31,3 L24,17" />
-                <rect x="19" y="22" width="8" height="8" rx="1.5" />
-              </g>
-            </symbol>
-            <symbol id="sv-moka" viewBox="0 0 48 48">
-              <g style="fill:none;stroke:var(--serve-ink,#e8dcc8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
-                <circle cx="24" cy="4" r="2" />
-                <path d="M17,8 L31,8 L29,20 L19,20 Z" />
-                <path d="M18,22 L30,22" />
-                <path d="M19,24 L29,24 L33,42 L15,42 Z" />
-                <path d="M30,11 L37,15" />
-              </g>
-            </symbol>
-            <symbol id="sv-garrafa" viewBox="0 0 48 48">
-              <g style="fill:none;stroke:var(--serve-ink,#e8dcc8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
-                <rect x="18" y="4" width="12" height="7" rx="2" />
-                <path d="M17,11 L31,11 L31,40 C31,41.5 30,42 28.5,42 L19.5,42 C18,42 17,41.5 17,40 Z" />
-                <path d="M17,18 L31,18" />
-              </g>
-            </symbol>
-            <symbol id="sv-coado" viewBox="0 0 48 48">
-              <g style="fill:none;stroke:var(--serve-ink,#e8dcc8);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
-                <path d="M11,10 L37,10 L27,24 L21,24 Z" />
-                <path d="M24,26 L24,29" />
-                <path d="M16,32 L32,32 L30,42 L18,42 Z" />
-              </g>
-            </symbol>
-          </defs>
-        </svg>
-
-        <!-- Grãos que se espalham, caem e viram formas de servir conforme o scroll -->
-        <div class="hero-fall" aria-hidden="true">
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:12%; --oy:26%; --sx:-16vw; --rot:-260deg; --d:0; --fall:56svh; --sz:56px; --i:0"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-xicara" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:84%; --oy:22%; --sx:14vw; --rot:220deg; --d:0.05; --fall:62svh; --sz:50px; --i:1"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-termico" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:26%; --oy:13%; --sx:-10vw; --rot:180deg; --d:0.1; --fall:66svh; --sz:44px; --i:2"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-taca" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:72%; --oy:38%; --sx:18vw; --rot:320deg; --d:0.03; --fall:52svh; --sz:62px; --i:3"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-moka" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:7%; --oy:52%; --sx:-8vw; --rot:-180deg; --d:0.14; --fall:42svh; --sz:48px; --i:4"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-garrafa" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:90%; --oy:50%; --sx:9vw; --rot:240deg; --d:0.08; --fall:44svh; --sz:54px; --i:5"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-coado" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:38%; --oy:7%; --sx:-22vw; --rot:-300deg; --d:0.18; --fall:70svh; --sz:40px; --i:6"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-taca" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:62%; --oy:9%; --sx:20vw; --rot:260deg; --d:0.22; --fall:68svh; --sz:46px; --i:7"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-xicara" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:20%; --oy:68%; --sx:-12vw; --rot:-220deg; --d:0.12; --fall:30svh; --sz:50px; --i:8"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-termico" /></g></svg>
-          <svg class="fitem" viewBox="0 0 48 48" style="--ox:80%; --oy:66%; --sx:12vw; --rot:200deg; --d:0.16; --fall:32svh; --sz:44px; --i:9"><g class="as-bean"><use href="#bean-mini" /></g><g class="as-serve"><use href="#sv-moka" /></g></svg>
-        </div>
 
         <p class="eyebrow hero__eyebrow">Do grão à xícara · uma experiência editorial</p>
 

@@ -63,6 +63,167 @@
   }
 }
 
+/* ---------- Grãos viajantes: jornada pela página inteira ----------
+   Uma única timeline (scroll do documento) coreografa os grãos.
+   Os percentuais dos keyframes coincidem com as fronteiras dos
+   capítulos (alturas fixas em vh ⇒ proporções estáveis):
+   hero 0–14% · origem 14–33% · torra 33–48% · métodos 48–75% ·
+   xícara 75–92% · assinatura 92–100%.                              */
+
+.bean-field {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(root)) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .bean-field {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bf-bean {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42px;
+      height: auto;
+      will-change: transform, opacity;
+      animation: bean-journey linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* flutuação contínua de repouso, com períodos dessincronizados */
+    .bf-float {
+      animation: bf-bob 4.6s ease-in-out infinite alternate;
+    }
+
+    .bf-bean:nth-child(2n) .bf-float {
+      animation-duration: 6.2s;
+      animation-delay: -2s;
+    }
+
+    .bf-bean:nth-child(3n) .bf-float {
+      animation-duration: 7.4s;
+      animation-delay: -4s;
+    }
+  }
+}
+
+@keyframes bf-bob {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes bean-journey {
+  /* HERO — grãos torrados flutuam ao redor do título */
+  0% {
+    transform: translate(var(--x0), var(--y0)) rotate(0deg) scale(var(--sc));
+    opacity: var(--o);
+    --bean-tint: #6f4e37;
+  }
+  3% {
+    transform: translate(calc(var(--x0) + var(--dx) * 2vw), calc(var(--y0) - 3vh))
+      rotate(calc(var(--spin) * 0.04)) scale(var(--sc));
+    animation-timing-function: ease-in;
+  }
+  /* caem quando o grão central se parte */
+  10% {
+    transform: translate(calc(var(--x0) + var(--dx) * 9vw), calc(var(--y0) + 30vh))
+      rotate(calc(var(--spin) * 0.16)) scale(var(--sc));
+    animation-timing-function: ease-out;
+  }
+  /* A ORIGEM — pousam como sementes verdes sobre o território do mapa */
+  16% {
+    transform: translate(calc(17vw + var(--jx)), calc(58vh + var(--jy)))
+      rotate(calc(var(--spin) * 0.22)) scale(calc(var(--sc) * 0.7));
+    --bean-tint: #8a9a5b;
+  }
+  25% {
+    transform: translate(calc(23vw + var(--jx)), calc(54vh + var(--jy)))
+      rotate(calc(var(--spin) * 0.28)) scale(calc(var(--sc) * 0.7));
+    --bean-tint: #8a9a5b;
+  }
+  /* A TORRA — juntam-se ao redor do grão-mestre e torram com ele */
+  33% {
+    transform: translate(calc(46vw + var(--jx) * 0.8), calc(42vh + var(--jy) * 0.8))
+      rotate(calc(var(--spin) * 0.36)) scale(calc(var(--sc) * 0.85));
+    --bean-tint: #8a9a5b;
+  }
+  38% {
+    transform: translate(calc(48vw + var(--jx) * 0.7), calc(44vh + var(--jy) * 0.7))
+      rotate(calc(var(--spin) * 0.42)) scale(calc(var(--sc) * 0.88));
+    --bean-tint: #c68b59;
+  }
+  /* primeiro crack: o grão incha */
+  43% {
+    transform: translate(calc(46vw + var(--jx) * 0.75), calc(43vh + var(--jy) * 0.75))
+      rotate(calc(var(--spin) * 0.47)) scale(calc(var(--sc) * 0.96));
+    --bean-tint: #6f4e37;
+  }
+  48% {
+    transform: translate(calc(47vw + var(--jx) * 0.7), calc(44vh + var(--jy) * 0.7))
+      rotate(calc(var(--spin) * 0.5)) scale(calc(var(--sc) * 0.95));
+    --bean-tint: #2a1b12;
+    animation-timing-function: ease-in-out;
+  }
+  /* OS MÉTODOS — moídos: pequenos, varrem a estante da direita à esquerda */
+  54% {
+    transform: translate(108vw, calc(28vh + var(--jy)))
+      rotate(calc(var(--spin) * 0.56)) scale(calc(var(--sc) * 0.45));
+    --bean-tint: #2a1b12;
+  }
+  64% {
+    transform: translate(calc(52vw + var(--jx)), calc(52vh + var(--jy) * 0.6))
+      rotate(calc(var(--spin) * 0.7)) scale(calc(var(--sc) * 0.45));
+  }
+  73% {
+    transform: translate(-8vw, calc(36vh + var(--jy)))
+      rotate(calc(var(--spin) * 0.82)) scale(calc(var(--sc) * 0.45));
+    opacity: var(--o);
+  }
+  75% {
+    transform: translate(-8vw, calc(36vh + var(--jy)))
+      rotate(calc(var(--spin) * 0.83)) scale(calc(var(--sc) * 0.45));
+    opacity: 0;
+  }
+  /* invisíveis, sobem para o bocal da xícara */
+  79% {
+    transform: translate(calc(46vw + var(--jx) * 0.7), -12vh)
+      rotate(calc(var(--spin) * 0.85)) scale(calc(var(--sc) * 0.5));
+    opacity: 0;
+  }
+  82% {
+    transform: translate(calc(47vw + var(--jx) * 0.6), 2vh)
+      rotate(calc(var(--spin) * 0.88)) scale(calc(var(--sc) * 0.5));
+    opacity: var(--o);
+    animation-timing-function: ease-in;
+  }
+  /* A XÍCARA — servidos: caem dentro do café */
+  88% {
+    transform: translate(calc(49vw + var(--jx) * 0.35), 36vh)
+      rotate(calc(var(--spin) * 0.95)) scale(calc(var(--sc) * 0.4));
+    opacity: var(--o);
+  }
+  91% {
+    transform: translate(calc(50vw + var(--jx) * 0.05), 43vh)
+      rotate(var(--spin)) scale(calc(var(--sc) * 0.18));
+    opacity: 0;
+  }
+  100% {
+    transform: translate(calc(50vw + var(--jx) * 0.05), 43vh)
+      rotate(var(--spin)) scale(calc(var(--sc) * 0.18));
+    opacity: 0;
+    --bean-tint: #2a1b12;
+  }
+}
+
 /* ---------- Fallback sem scroll-driven animations ---------- */
 
 .no-sda .reveal {
